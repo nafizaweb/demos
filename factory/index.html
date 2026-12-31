@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفوة للصناعات المعدنية</title>
+<meta name="description" content="مصنع منتجات معدنية — نموذج من نافذة ويب">
+<meta name="theme-color" content="#15181C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script>window.SITE_CONFIG = { showDemoBanner: true, showThemePicker: true, theme: "steel", customTheme: null };</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<style>
+:root{--head:"IBM Plex Sans Arabic",sans-serif;--body:"IBM Plex Sans Arabic",sans-serif;--mono:"JetBrains Mono",monospace;--r:4px}
+html[lang="en"]{--head:"Archivo",sans-serif;--body:"Archivo",sans-serif}
+body{font-family:var(--body)}
+.h{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+html[lang="en"] .h{font-weight:800;letter-spacing:-.03em}
+.tag{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--accent-ink);display:inline-flex;gap:8px;align-items:center;text-transform:uppercase}
+.tag::before{content:"";width:10px;height:10px;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);font-weight:600;border:0;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn svg{width:20px;height:20px}
+.btn-a{background:var(--accent);color:var(--on-accent)}
+.btn-b{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px}
+
+.hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:1.15rem;line-height:1.1}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.08em;font-weight:500}
+.nav{display:flex;gap:28px;margin-inline-start:auto;font-weight:500}
+.nav a{color:var(--muted)}.nav a:hover{color:var(--ink)}
+.lang{min-height:40px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+.hdr .btn{min-height:42px;padding:0 18px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r);border:1px solid var(--line);background:none}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
+
+/* hero */
+.hero{position:relative;background:var(--dark);color:var(--on-dark);overflow:hidden}
+.hero .grid-bg{position:absolute;inset:0;--line:var(--line-dark);opacity:.6;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:calc(100svh - 72px);padding-block:60px}
+.hero h1{font-size:clamp(40px,5vw,84px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted-dark);max-width:520px;margin:22px 0 32px;font-size:clamp(16px,1.2vw,19px)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-spec{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line-dark)}
+.hero-spec div{padding:16px 0}
+.hero-spec b{display:block;font-family:var(--mono);font-size:1.6rem;color:var(--on-dark)}
+.hero-spec span{font-size:.82rem;color:var(--muted-dark)}
+.gear-wrap{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.gear-wrap svg{position:absolute;overflow:visible}
+.g1{width:62%;top:6%;inset-inline-start:4%}
+.g2{width:40%;bottom:8%;inset-inline-end:6%}
+.g3{width:26%;top:2%;inset-inline-end:10%}
+.ticker{position:relative;border-top:1px solid var(--line-dark);font-family:var(--mono);font-size:.8rem;color:var(--muted-dark);white-space:nowrap;overflow:hidden}
+.ticker .in{display:inline-flex;gap:46px;padding:14px 0;animation:tick 40s linear infinite}
+html[dir="rtl"] .ticker .in{animation-direction:reverse}
+.ticker b{color:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* stats */
+.sec{padding:clamp(80px,10vw,130px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.sec-h h2{font-size:clamp(34px,4vw,62px);margin-top:12px;max-width:760px}
+.sec-h p{color:var(--muted);max-width:380px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.stats > div{padding:30px;border-inline-end:1px solid var(--line)}
+.stats > div:last-child{border:0}
+.stats b{display:block;font-family:var(--mono);font-size:clamp(36px,4vw,60px);line-height:1;color:var(--ink)}
+.stats b small{font-size:.4em;color:var(--accent-ink)}
+.stats span{color:var(--muted);font-size:.92rem}
+
+/* line */
+.line-sec{background:var(--dark);color:var(--on-dark);overflow:hidden;position:relative}
+.line-sec .sec-h p{color:var(--muted-dark)}
+.line-head{padding-top:clamp(80px,9vw,120px)}
+.belt-wrap{position:relative;padding:20px 0 clamp(80px,9vw,120px)}
+.stations{display:flex;gap:28px;width:max-content;padding-inline:clamp(18px,5vw,72px);position:relative;z-index:2}
+.station{width:min(380px,78vw);background:var(--dark2);border:1px solid var(--line-dark);border-radius:var(--r);padding:28px;position:relative;transition:border-color .4s}
+.station.on{border-color:var(--accent)}
+.station .no{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.station svg{width:84px;height:84px;margin:18px 0;color:var(--on-dark)}
+.station h3{font-family:var(--head);font-size:1.5rem;font-weight:700;margin-bottom:8px}
+.station p{color:var(--muted-dark);font-size:.95rem}
+.station .meta{display:flex;gap:16px;margin-top:18px;font-family:var(--mono);font-size:.75rem;color:var(--muted-dark)}
+.belt{position:relative;height:46px;margin-top:34px;border-block:2px solid var(--line-dark);overflow:hidden}
+.belt .tread{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,var(--line-dark) 38px 40px)}
+.belt .box{position:absolute;top:7px;width:56px;height:28px;background:var(--accent);border-radius:2px;inset-inline-start:0}
+.belt .box::after{content:"";position:absolute;inset:8px 18px;border:2px solid var(--on-accent);opacity:.35}
+.progress{height:3px;background:var(--line-dark);margin-top:20px;position:relative}
+.progress i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--accent)}
+
+/* products */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.prod{background:var(--bg);padding:28px;display:flex;flex-direction:column;gap:14px;transition:background .3s}
+.prod:hover{background:var(--card)}
+.prod .pic{aspect-ratio:16/10;background:var(--bg2);border-radius:var(--r);display:grid;place-items:center;position:relative;overflow:hidden}
+.prod .pic .inner{position:absolute;inset:0;background-size:cover;background-position:center}
+.prod .pic svg{width:46%;color:var(--ink);opacity:.8}
+.prod .pic.has-img svg{display:none}
+.prod h3{font-family:var(--head);font-size:1.3rem;font-weight:700}
+.prod table{width:100%;border-collapse:collapse;font-size:.88rem}
+.prod td{padding:7px 0;border-top:1px solid var(--line)}
+.prod td:last-child{text-align:end;font-family:var(--mono);font-size:.8rem}
+.prod .q{margin-top:auto;font-weight:600;color:var(--accent-ink);display:inline-flex;gap:8px;align-items:center}
+
+/* certs & clients */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:center}
+.cert b{font-family:var(--mono);font-size:1rem}
+.cert span{display:block;color:var(--muted);font-size:.85rem}
+.cert .seal{width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-family:var(--mono);font-size:.62rem;color:var(--accent-ink);flex:none}
+.clients{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.clients div{background:var(--bg);height:86px;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--muted);letter-spacing:.06em}
+.note{font-size:.8rem;color:var(--muted);margin-top:10px}
+
+/* rfq */
+.rfq{background:var(--bg2)}
+.rfq .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px)}
+.rfq h2{font-size:clamp(34px,4vw,60px);margin:12px 0 16px}
+.rfq .sub{color:var(--muted)}
+.contact{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.contact div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.contact span{color:var(--muted)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .full{grid-column:1/-1}
+.form label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--accent)}
+.form .btn{grid-column:1/-1;margin-top:6px}
+
+html[lang="ar"] .tag,html[lang="ar"] .prod td:last-child,html[lang="ar"] .hero-spec b,html[lang="ar"] .stats b small{font-family:var(--body)}
+.foot{background:var(--dark);color:var(--on-dark);padding:60px 0 100px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.foot-big{font-family:var(--head);font-weight:700;font-size:clamp(40px,6vw,96px);line-height:1}
+.foot small{color:var(--muted-dark)}
+.foot a{color:var(--accent)}
+
+@media (max-width:1000px){
+  .nav{display:none}.menu-btn{display:block}
+  .nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:6px 24px 16px;border-bottom:1px solid var(--line)}
+  .nav.open a{padding:12px 0;border-top:1px solid var(--line)}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .gear-wrap{max-width:300px;order:-1}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats > div:nth-child(2){border-inline-end:0}
+  .stats > div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stations{flex-direction:column;width:auto}
+  .station{width:auto}
+  .belt{display:none}
+  .prods{grid-template-columns:1fr 1fr}
+  .split,.rfq .wrap{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .hdr .btn{display:none}
+  .logo{font-size:.95rem}.logo small{display:none}.logo svg{width:30px;height:30px}
+  .prods,.form{grid-template-columns:1fr}
+  .hero-spec b{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="gear" viewBox="-50 -50 100 100"><path d="M-6-48h12l2 10 7 3 9-6 8 8-6 9 3 7 10 2v12l-10 2-3 7 6 9-8 8-9-6-7 3-2 10H-6l-2-10-7-3-9 6-8-8 6-9-3-7-10-2V-6l10-2 3-7-6-9 8-8 9 6 7-3z" style="fill:currentColor"/><circle r="16" style="fill:var(--dark)"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="30" width="40" height="8"/><path d="M24 4v18M18 22h12l-6 8z"/></g></symbol>
+  <symbol id="i-bend" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 36h16l8-14h16"/><path d="M14 8h20v8H14zM24 16v6"/></g></symbol>
+  <symbol id="i-weld" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M6 38h36M10 30l14-14 6 6-14 14z"/><path d="M34 10l2-4M38 14l4-2M36 6l4 4" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-paint" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="6" width="20" height="12"/><path d="M24 18v8M16 34h16v8H16z"/><path d="M20 28v2M28 28v2M24 30v2" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-qc" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="12"/><path d="M29 29l13 13M14 20l4 4 8-8"/></g></symbol>
+  <symbol id="i-ship" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h24v20H4zM28 22h10l6 6v6H28z"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></g></symbol>
+  <symbol id="p-rack" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4v40M40 4v40M8 14h32M8 26h32M8 38h32"/></g></symbol>
+  <symbol id="p-door" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="10" y="4" width="28" height="40"/><rect x="15" y="9" width="18" height="14"/><rect x="15" y="27" width="18" height="12"/><circle cx="33" cy="25" r="1.5"/></g></symbol>
+  <symbol id="p-cab" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="4" width="32" height="40"/><path d="M24 4v40M20 22v4M28 22v4M8 36h32"/></g></symbol>
+  <symbol id="p-tank" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="24" cy="10" rx="14" ry="5"/><path d="M10 10v26c0 3 6 5 14 5s14-2 14-5V10M10 22c0 3 6 5 14 5s14-2 14-5"/></g></symbol>
+  <symbol id="p-beam" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10h36v6H27v16h15v6H6v-6h15V16H6z"/></g></symbol>
+  <symbol id="p-rail" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h40M4 40h40M10 12v28M20 12v28M30 12v28M40 12v28"/></g></symbol>
+</svg>
+
+<div class="demo-bar" id="demoBar" data-i18n="demo"></div>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a href="#top" class="logo"><svg viewBox="0 0 36 36"><rect width="36" height="36" style="fill:var(--accent)"/><path d="M8 26V10h9l-4 8h10l-11 12 3-4z" style="fill:var(--on-accent)"/></svg><span><span data-i18n="brand"></span><small data-i18n="since"></small></span></a>
+  <nav class="nav" id="nav"><a href="#line" data-i18n="n1"></a><a href="#products" data-i18n="n2"></a><a href="#quality" data-i18n="n3"></a><a href="#rfq" data-i18n="n4"></a></nav>
+  <button class="lang" id="langBtn" data-i18n="langBtn"></button>
+  <a href="#rfq" class="btn btn-a" data-i18n="cta"></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag" data-i18n="kick"></span>
+      <h1 class="h" style="margin-top:18px" data-i18n-html="h1"></h1>
+      <p data-i18n="heroP"></p>
+      <div class="hero-cta"><a href="#rfq" class="btn btn-a" data-i18n="cta"></a><a href="#products" class="btn btn-b" data-i18n="cta2"></a></div>
+      <div class="hero-spec"><div><b data-i18n="hs1b"></b><span data-i18n="hs1"></span></div><div><b data-i18n="hs2b"></b><span data-i18n="hs2"></span></div><div><b data-i18n="hs3b"></b><span data-i18n="hs3"></span></div></div>
+    </div>
+    <div class="gear-wrap" aria-hidden="true">
+      <svg class="g1" style="color:var(--accent)" viewBox="-50 -50 100 100"><use href="#gear"/></svg>
+      <svg class="g2" style="color:var(--muted-dark)" viewBox="-50 -50 100 100"><use href="#gear"/></svg>
+      <svg class="g3" style="color:var(--line-dark);color:var(--on-dark);opacity:.35" viewBox="-50 -50 100 100"><use href="#gear"/></svg>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="in" id="ticker"></div></div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-h"><div><span class="tag" data-i18n="stKick"></span><h2 class="h" data-i18n="stTitle"></h2></div><p data-i18n="stSub"></p></div>
+  <div class="stats">
+    <div class="rv"><b><span data-count="25">25</span><small>+</small></b><span data-i18n="s1"></span></div>
+    <div class="rv"><b><span data-count="12000">12000</span><small data-i18n="m2"></small></b><span data-i18n="s2"></span></div>
+    <div class="rv"><b><span data-count="1800">1800</span><small data-i18n="ton"></small></b><span data-i18n="s3"></span></div>
+    <div class="rv"><b><span data-count="300">300</span><small>+</small></b><span data-i18n="s4"></span></div>
+  </div>
+  <p class="note" data-i18n="demoNote"></p>
+</div></section>
+
+<section class="line-sec" id="line">
+  <div class="wrap line-head"><div class="sec-h"><div><span class="tag" data-i18n="lnKick"></span><h2 class="h" data-i18n="lnTitle"></h2></div><p data-i18n="lnSub"></p></div></div>
+  <div class="belt-wrap">
+    <div class="stations" id="stations"></div>
+    <div class="wrap"><div class="belt" aria-hidden="true"><div class="tread" id="tread"></div><div class="box" id="box"></div></div><div class="progress"><i id="prog"></i></div></div>
+  </div>
+</section>
+
+<section class="sec" id="products"><div class="wrap">
+  <div class="sec-h"><div><span class="tag" data-i18n="pKick"></span><h2 class="h" data-i18n="pTitle"></h2></div><p data-i18n="pSub"></p></div>
+  <div class="prods" id="prods"></div>
+</div></section>
+
+<section class="sec" id="quality" style="padding-top:0"><div class="wrap split">
+  <div><span class="tag" data-i18n="qKick"></span><h2 class="h" style="font-size:clamp(30px,3.4vw,50px);margin:12px 0 28px" data-i18n="qTitle"></h2><div class="certs" id="certs"></div></div>
+  <div><span class="tag" data-i18n="cKick"></span><h2 class="h" style="font-size:clamp(30px,3.4vw,50px);margin:12px 0 28px" data-i18n="cTitle"></h2><div class="clients" id="clients"></div><p class="note" data-i18n="cNote"></p></div>
+</div></section>
+
+<section class="sec rfq" id="rfq"><div class="wrap">
+  <div>
+    <span class="tag" data-i18n="rKick"></span>
+    <h2 class="h" data-i18n="rTitle"></h2>
+    <p class="sub" data-i18n="rSub"></p>
+    <div class="contact"><div><span data-i18n="addrT"></span><b data-i18n="addr"></b></div><div><span data-i18n="hoursT"></span><b data-i18n="hours"></b></div><div><span data-i18n="mailT"></span><b dir="ltr">sales@example.com</b></div></div>
+  </div>
+  <form class="form rv" data-wa="rfqMsg">
+    <div><label for="f1" data-i18n="f1"></label><input id="f1" required></div>
+    <div><label for="f2" data-i18n="f2"></label><input id="f2"></div>
+    <div><label for="f3" data-i18n="f3"></label><select id="f3"></select></div>
+    <div><label for="f4" data-i18n="f4"></label><input id="f4" type="number" min="1" dir="ltr"></div>
+    <div class="full"><label for="f5" data-i18n="f5"></label><textarea id="f5" rows="3"></textarea></div>
+    <button class="btn btn-a" type="submit"><svg><use href="#wa"/></svg><span data-i18n="send"></span></button>
+  </form>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-big" data-i18n="brand"></div>
+  <small>© <span id="year"></span> · <span data-i18n="madeBy"></span> <a href="https://nafizaweb.github.io" target="_blank" rel="noopener">Nafiza Web</a></small>
+</div></footer>
+
+<a class="wa-float js-wa" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<div class="picker" id="picker" hidden><span class="lbl" data-i18n="picker"></span></div>
+<div class="theme-flash" id="flash"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(function () {
+const THEMES = {
+  steel: { name:{ar:"ستيل وبرتقالي",en:"Steel & Safety Orange"}, swatchA:"#15181C", bg:"#F2F3F4", bg2:"#E6E8EA", card:"#FFFFFF", ink:"#15181C", muted:"#5D646C", line:"rgba(21,24,28,.14)", accent:"#FF6B1A", accentInk:"#D9530A", onAccent:"#15181C", dark:"#15181C", dark2:"#1E2227", onDark:"#EEF0F2", mutedDark:"#949CA5", lineDark:"rgba(238,240,242,.14)" },
+  navy:  { name:{ar:"كحلي وأصفر",en:"Navy & Yellow"}, swatchA:"#0D1B2E", bg:"#F4F5F7", bg2:"#E7EAEF", card:"#FFFFFF", ink:"#0D1B2E", muted:"#56627A", line:"rgba(13,27,46,.14)", accent:"#FFC31F", accentInk:"#A87C00", onAccent:"#0D1B2E", dark:"#0D1B2E", dark2:"#16263D", onDark:"#EEF1F6", mutedDark:"#94A0B5", lineDark:"rgba(238,241,246,.14)" },
+  green: { name:{ar:"جرافيت وأخضر",en:"Graphite & Green"}, swatchA:"#1A1D1B", bg:"#F1F3F1", bg2:"#E3E7E3", card:"#FFFFFF", ink:"#1A1D1B", muted:"#5C645E", line:"rgba(26,29,27,.14)", accent:"#1FAE5B", accentInk:"#168544", onAccent:"#FFFFFF", dark:"#1A1D1B", dark2:"#232724", onDark:"#EEF2EF", mutedDark:"#97A09A", lineDark:"rgba(238,242,239,.14)" },
+  red:   { name:{ar:"أبيض وأحمر",en:"White & Red"}, swatchA:"#1B1B1F", bg:"#FFFFFF", bg2:"#F2F2F4", card:"#FAFAFB", ink:"#1B1B1F", muted:"#62626C", line:"rgba(27,27,31,.12)", accent:"#E1251B", accentInk:"#C41E15", onAccent:"#FFFFFF", dark:"#1B1B1F", dark2:"#25252A", onDark:"#F2F2F4", mutedDark:"#9C9CA6", lineDark:"rgba(242,242,244,.14)" }
+};
+const STATIONS = [
+  { i:"i-cut", ar:["القص بالليزر","ألواح لحد 25 مم بدقة ±0.1 مم."], en:["Laser cutting","Sheets up to 25 mm at ±0.1 mm accuracy."], m:"CNC · 6 kW" },
+  { i:"i-bend", ar:["الثني","مكابس هيدروليك لحد 4 متر طول."], en:["Bending","Hydraulic press brakes up to 4 m long."], m:"220 T" },
+  { i:"i-weld", ar:["اللحام","لحام MIG وTIG بعمالة معتمدة."], en:["Welding","MIG and TIG by certified welders."], m:"ISO 3834" },
+  { i:"i-paint", ar:["الدهان الإلكتروستاتيك","خط بودرة أوتوماتيك بكل ألوان RAL."], en:["Powder coating","Automatic powder line, any RAL colour."], m:"RAL · 80 µm" },
+  { i:"i-qc", ar:["فحص الجودة","فحص أبعاد وسُمك دهان لكل دفعة."], en:["Quality control","Dimensional and coating checks on every batch."], m:"100% QC" },
+  { i:"i-ship", ar:["التغليف والشحن","تغليف حسب الطلب وتوصيل لكل المحافظات."], en:["Packing & delivery","Custom packing, delivery nationwide."], m:"27 GOV" }
+];
+const PRODS = [
+  { i:"p-rack", ar:["أرفف ومخازن","أحمال لحد 3 طن/دور","ارتفاع حتى 12 م"], en:["Storage racking","Up to 3 t per level","Up to 12 m high"] },
+  { i:"p-door", ar:["أبواب حديد وصاج","صاج 1.5 – 2 مم","مقاسات حسب الطلب"], en:["Steel doors","1.5 – 2 mm sheet","Made to size"] },
+  { i:"p-cab", ar:["دواليب ولوحات كهرباء","IP54 – IP65","صاج مجلفن"], en:["Electrical cabinets","IP54 – IP65","Galvanised sheet"] },
+  { i:"p-tank", ar:["خزانات","ستانلس 304 / 316","حتى 20 م³"], en:["Tanks","Stainless 304 / 316","Up to 20 m³"] },
+  { i:"p-beam", ar:["هياكل معدنية","قطاعات I و H","تصميم إنشائي"], en:["Steel structures","I and H sections","Structural design"] },
+  { i:"p-rail", ar:["سور ودرابزين","حديد أو ستانلس","تركيب في الموقع"], en:["Fences & railings","Steel or stainless","On-site install"] }
+];
+const CERTS = [["ISO 9001","ar:إدارة الجودة|en:Quality management"],["ISO 14001","ar:الإدارة البيئية|en:Environmental"],["ISO 45001","ar:السلامة المهنية|en:Occupational safety"],["CE","ar:مطابقة أوروبية|en:European conformity"]];
+const I18N = {
+  ar: {
+    title:"الصفوة للصناعات المعدنية", brand:"الصفوة للصناعات المعدنية", since:"EST. 2000 · 10TH OF RAMADAN", demo:"نموذج تجريبي من نافذة ويب — الأرقام والعملاء للعرض فقط", langBtn:"EN",
+    n1:"خط الإنتاج", n2:"المنتجات", n3:"الجودة", n4:"طلب عرض سعر", cta:"اطلب عرض سعر", cta2:"شوف المنتجات",
+    kick:"تصنيع معدني · العاشر من رمضان", h1:"بنصنّع الحديد<br>اللي <em>بيشيل شغلك.</em>",
+    heroP:"من القص بالليزر للدهان والتركيب، تحت سقف واحد. بنورّد للمصانع والمخازن وشركات المقاولات بمواعيد تسليم مكتوبة في العقد.",
+    hs1b:"±0.1mm", hs1:"دقة القص", hs2b:"14 يوم", hs2:"متوسط التسليم", hs3b:"27", hs3:"محافظة بنوصلها",
+    ticks:"قص ليزر|ثني CNC|لحام MIG/TIG|دهان إلكتروستاتيك|مجلفن على الساخن|ستانلس 304|تصميم إنشائي|تركيب في الموقع",
+    stKick:"بالأرقام", stTitle:"خبرة 25 سنة في التصنيع المعدني", stSub:"مصنع على مساحة 12 ألف متر، وطاقة إنتاج شهرية بتستحمل المشاريع الكبيرة.",
+    s1:"سنة خبرة", s2:"مساحة المصنع", s3:"طاقة إنتاج شهرية", s4:"مشروع اتسلّم", m2:"م²", ton:"طن", demoNote:"* أرقام توضيحية في النموذج — بتتغير بأرقام المصنع الحقيقية.",
+    lnKick:"خط الإنتاج", lnTitle:"من لوح صاج لمنتج جاهز في 6 محطات", lnSub:"كل خطوة بتتم جوه المصنع، فبنتحكم في الجودة والمواعيد.",
+    pKick:"المنتجات", pTitle:"بنصنّع حسب الرسومات بتاعتك", pSub:"أو اختار من منتجاتنا القياسية وعدّل المقاسات.", spec1:"المواصفة", spec2:"المقاس", quote:"اطلب سعر ←",
+    qKick:"الجودة", qTitle:"شهادات معتمدة", cKick:"عملاؤنا", cTitle:"بنشتغل مع", cNote:"* أماكن لوجوهات العملاء الحقيقيين.",
+    rKick:"عرض سعر", rTitle:"ابعت طلبك ونرد خلال 24 ساعة", rSub:"اكتب المنتج والكمية، ولو عندك رسومات ابعتها على واتساب بعد الرسالة.",
+    addrT:"المصنع", addr:"المنطقة الصناعية B3، العاشر من رمضان", hoursT:"مواعيد العمل", hours:"السبت – الخميس، 8 ص – 5 م", mailT:"البريد",
+    f1:"اسم الشركة", f2:"اسم المسؤول", f3:"المنتج", f4:"الكمية التقريبية", f5:"تفاصيل / مقاسات", send:"ابعت الطلب على واتساب", rfqMsg:"طلب عرض سعر 🏭",
+    madeBy:"تصميم", picker:"جرّب ألوان علامتك", waHello:"أهلاً، عايز عرض سعر"
+  },
+  en: {
+    title:"Al Safwa Metal Industries", brand:"Al Safwa Metal Industries", since:"EST. 2000 · 10TH OF RAMADAN", demo:"Demo by Nafiza Web — figures and clients are samples only", langBtn:"عربي",
+    n1:"Production", n2:"Products", n3:"Quality", n4:"Request a quote", cta:"Request a quote", cta2:"View products",
+    kick:"Metal fabrication · 10th of Ramadan", h1:"We fabricate the steel<br>that <em>carries your work.</em>",
+    heroP:"From laser cutting to coating and installation, under one roof. We supply factories, warehouses and contractors with delivery dates written into the contract.",
+    hs1b:"±0.1mm", hs1:"cutting accuracy", hs2b:"14 days", hs2:"average lead time", hs3b:"27", hs3:"governorates served",
+    ticks:"Laser cutting|CNC bending|MIG/TIG welding|Powder coating|Hot-dip galvanising|Stainless 304|Structural design|On-site installation",
+    stKick:"In numbers", stTitle:"25 years of metal fabrication", stSub:"A 12,000 m² plant with the monthly capacity large projects need.",
+    s1:"years of experience", s2:"plant area", s3:"monthly capacity", s4:"projects delivered", m2:"m²", ton:"t", demoNote:"* Illustrative figures — replaced with the real plant's numbers.",
+    lnKick:"Production line", lnTitle:"From flat sheet to finished product in 6 stations", lnSub:"Every step happens in-house, so we control quality and deadlines.",
+    pKick:"Products", pTitle:"Built to your drawings", pSub:"Or start from our standard range and adjust the sizes.", spec1:"Spec", spec2:"Size", quote:"Get a price →",
+    qKick:"Quality", qTitle:"Certified", cKick:"Clients", cTitle:"We work with", cNote:"* Placeholders for real client logos.",
+    rKick:"Quote", rTitle:"Send your request, we reply within 24 h", rSub:"Tell us the product and quantity. If you have drawings, send them on WhatsApp after the message.",
+    addrT:"Plant", addr:"Industrial Zone B3, 10th of Ramadan", hoursT:"Hours", hours:"Sat – Thu, 8 AM – 5 PM", mailT:"Email",
+    f1:"Company name", f2:"Contact person", f3:"Product", f4:"Approx. quantity", f5:"Details / sizes", send:"Send request on WhatsApp", rfqMsg:"Quote request 🏭",
+    madeBy:"Designed by", picker:"Try your brand colours", waHello:"Hello, I'd like a quote"
+  }
+};
+
+Kit.create({
+  id: "factory", themes: THEMES, i18n: I18N,
+  onRender(c) {
+    const { $, el, t, lang } = c;
+    Kit.$$("[data-i18n-html]").forEach(n => n.innerHTML = t(n.dataset.i18nHtml));
+    const tk = $("#ticker"); tk.textContent = "";
+    for (let r = 0; r < 2; r++) t("ticks").split("|").forEach(x => { const s = el("span"); s.append(el("b", "", "◆ "), x); tk.appendChild(s); });
+    const st = $("#stations"); st.textContent = "";
+    STATIONS.forEach((s, i) => {
+      const d = el("article", "station"); d.innerHTML = `<svg><use href="#${s.i}"/></svg>`;
+      const meta = el("div", "meta"); meta.append(el("span", "", "ST-0" + (i + 1)), el("span", "", s.m));
+      d.prepend(el("span", "no", "0" + (i + 1) + " / 06"));
+      d.append(el("h3", "", s[lang][0]), el("p", "", s[lang][1]), meta); st.appendChild(d);
+    });
+    const pr = $("#prods"); pr.textContent = ""; const sel = $("#f3"); sel.textContent = "";
+    PRODS.forEach((p, i) => {
+      const d = el("article", "prod rv"); const pic = el("div", "pic"); const inner = el("div", "inner"); pic.append(inner); pic.insertAdjacentHTML("beforeend", `<svg><use href="#${p.i}"/></svg>`);
+      const im = new Image(); im.onload = () => { inner.style.backgroundImage = `url(images/p${i + 1}.jpg)`; pic.classList.add("has-img"); }; im.src = `images/p${i + 1}.jpg`;
+      const tb = el("table"); [[t("spec1"), p[lang][1]], [t("spec2"), p[lang][2]]].forEach(r => { const tr = el("tr"); tr.append(el("td", "", r[0]), el("td", "", r[1])); tb.appendChild(tr); });
+      const q = el("a", "q", t("quote")); q.href = "#rfq"; q.onclick = () => { sel.selectedIndex = i; };
+      d.append(pic, el("h3", "", p[lang][0]), tb, q); pr.appendChild(d);
+      sel.appendChild(el("option", "", p[lang][0]));
+    });
+    const ce = $("#certs"); ce.textContent = "";
+    CERTS.forEach(([k, v]) => { const m = Object.fromEntries(v.split("|").map(x => x.split(":"))); const d = el("div", "cert rv"); d.append(el("div", "seal", "✓"), Object.assign(el("div"), {})); d.lastChild.append(el("b", "", k), el("span", "", m[lang])); ce.appendChild(d); });
+    const cl = $("#clients"); cl.textContent = ""; for (let i = 1; i <= 6; i++) cl.appendChild(el("div", "", "CLIENT 0" + i));
+  },
+  motion(c, m) {
+    const { desk } = m, rtl = c.rtl;
+    gsap.from(".hero h1", { y: 40, opacity: 0, duration: 1, ease: "power4.out" });
+    gsap.from([".hero .tag", ".hero p", ".hero-cta", ".hero-spec"], { y: 20, opacity: 0, duration: .8, stagger: .07, delay: .2, ease: "power3.out" });
+    gsap.from(".gear-wrap svg", { scale: 0, opacity: 0, duration: 1.2, stagger: .12, ease: "back.out(1.6)" });
+    gsap.to(".g1", { rotate: 360, duration: 24, repeat: -1, ease: "none" });
+    gsap.to(".g2", { rotate: -360 * 62 / 40, duration: 24, repeat: -1, ease: "none" });
+    gsap.to(".g3", { rotate: -360 * 62 / 26, duration: 24, repeat: -1, ease: "none" });
+    gsap.to(".gear-wrap", { y: 80, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    const stations = Kit.$$(".station");
+    const setOn = p => { const k = Math.min(stations.length - 1, Math.floor(p * stations.length)); stations.forEach((s, i) => s.classList.toggle("on", i === k)); };
+    if (desk) {
+      const row = Kit.$("#stations"), sec = Kit.$("#line");
+      const dist = () => Math.max(0, row.scrollWidth - innerWidth);
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + (dist() + innerHeight * .5), pin: true, scrub: .8, invalidateOnRefresh: true,
+        onUpdate: s => setOn(s.progress) } })
+        .to(row, { x: () => rtl ? dist() : -dist(), ease: "none" }, 0)
+        .fromTo("#box", { left: rtl ? "auto" : 0, right: rtl ? 0 : "auto" }, { [rtl ? "right" : "left"]: "calc(100% - 56px)", ease: "none" }, 0)
+        .to("#tread", { backgroundPositionX: rtl ? "-800px" : "800px", ease: "none" }, 0)
+        .to("#prog", { width: "100%", ease: "none" }, 0);
+    } else {
+      stations.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: "top 60%", end: "bottom 60%", onToggle: e => e.isActive && stations.forEach((x, j) => x.classList.toggle("on", j === i)) }));
+    }
+    gsap.from(".foot-big", { y: 60, opacity: 0, duration: 1.1, ease: "power4.out", scrollTrigger: { trigger: ".foot", start: "top 92%" } });
+  }
+});
+})();
+</script>
+</body>
+</html>
