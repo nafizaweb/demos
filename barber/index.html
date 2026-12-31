@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو مِقص — باربر</title>
+<meta name="description" content="صالون حلاقة رجالي بحجز مواعيد — نموذج من نافذة ويب">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script>window.SITE_CONFIG = { showDemoBanner: true, showThemePicker: true, theme: "brass", customTheme: null };</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<style>
+:root{--head:"Reem Kufi",sans-serif;--body:"Tajawal",sans-serif;--r:6px}
+html[lang="en"]{--head:"Oswald",sans-serif;--body:"Manrope",sans-serif}
+body{font-family:var(--body);font-size:1.02rem}
+.h{font-family:var(--head);font-weight:700;line-height:1.05;text-transform:uppercase}
+html[lang="en"] .h{font-weight:600;letter-spacing:.01em}
+.kick{font-family:var(--head);font-size:.85rem;letter-spacing:.24em;color:var(--accent-ink);text-transform:uppercase;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:var(--r);font-family:var(--head);font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--accent);cursor:pointer;transition:background .25s,color .25s}
+.btn svg{width:20px;height:20px}
+.btn-a{background:var(--accent);color:var(--on-accent)}
+.btn-a:hover{background:transparent;color:var(--accent-ink)}
+.btn-b{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-b:hover{border-color:var(--accent)}
+
+.hdr{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:78px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.06em}
+.logo svg{width:30px;height:30px;color:var(--accent)}
+.nav{display:flex;gap:30px;margin-inline-start:auto;font-family:var(--head);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+.nav a{opacity:.7}.nav a:hover{opacity:1;color:var(--accent-ink)}
+.lang{min-height:40px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.hdr .btn{min-height:44px;padding:0 18px;font-size:.85rem}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r);border:1px solid var(--line);background:none}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 78px);display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:50px;align-items:center}
+.hero h1{font-size:clamp(52px,7.6vw,132px)}
+.hero h1 .gold{color:var(--accent)}
+.hero p{color:var(--muted);max-width:480px;margin:24px 0 32px;font-size:clamp(16px,1.25vw,19px)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.pole{position:relative;width:clamp(90px,9vw,140px);height:clamp(340px,52vh,520px);display:flex;flex-direction:column;align-items:center}
+.pole .cap{width:120%;height:28px;border-radius:14px;background:var(--accent);flex:none}
+.pole .glass{flex:1;width:100%;border-radius:4px;overflow:hidden;position:relative;border:2px solid var(--accent);background:var(--bg)}
+.pole .stripes{position:absolute;inset:-130px 0 0;background:repeating-linear-gradient(45deg,var(--pole1) 0 22px,var(--bg) 22px 44px,var(--pole2) 44px 66px,var(--bg) 66px 88px);animation:pole 2.6s linear infinite}
+@keyframes pole{to{transform:translateY(124.45px)}}
+.pole .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.18) 35%,rgba(0,0,0,.25))}
+.pole .ball{width:46px;height:46px;border-radius:50%;background:var(--accent);margin-top:-6px;flex:none}
+.big-rows{margin-top:60px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.big-row{display:flex;gap:40px;white-space:nowrap;font-family:var(--head);font-weight:700;font-size:clamp(60px,10vw,170px);line-height:1;text-transform:uppercase}
+html[lang="en"] .big-row{font-weight:600}
+.big-row span{color:transparent;-webkit-text-stroke:1.5px var(--line)}
+.big-row span.f{color:var(--accent);-webkit-text-stroke:0}
+
+/* services */
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:50px}
+.sec-h h2{font-size:clamp(44px,5.4vw,88px);margin-top:10px}
+.sec-h p{color:var(--muted);max-width:360px}
+.price-list{display:grid;grid-template-columns:1fr 1fr;gap:0 70px}
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.pl b{font-family:var(--head);font-size:1.4rem;font-weight:600;text-transform:uppercase}
+.pl i{border-bottom:1.5px dotted var(--line);transform:translateY(-6px)}
+.pl .pr{font-family:var(--head);font-size:1.5rem;color:var(--accent-ink);font-weight:600}
+.pl small{grid-column:1/-1;color:var(--muted);font-size:.88rem;margin-top:-4px}
+
+/* looks */
+.looks{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.look{flex:0 0 min(300px,78vw);scroll-snap-align:start;aspect-ratio:3/4;position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.look .inner{position:absolute;inset:0;background-size:cover;background-position:center}
+.look .art{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent)}
+.look .art svg{width:54%;opacity:.9}
+.look.has-img .art{display:none}
+.look .n{position:relative;font-family:var(--head);color:var(--accent-ink);font-size:.85rem;letter-spacing:.2em}
+.look b{position:relative;font-family:var(--head);font-size:1.7rem;text-transform:uppercase;font-weight:600;line-height:1.1}
+
+/* booking */
+.book{background:var(--bg2)}
+.book .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px)}
+.book h2{font-size:clamp(44px,5vw,82px);margin:10px 0 16px}
+.book .sub{color:var(--muted)}
+.info{margin-top:36px;border-top:1px solid var(--line)}
+.info .row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.bk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
+.step{margin-bottom:26px}
+.step > span{display:block;font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:64px;padding:6px 14px;border-radius:var(--r);border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.chip small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip[aria-pressed="true"] small{color:var(--on-accent)}
+.chip:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.bk-card input,.bk-card select{width:100%;background:transparent;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;outline:none}
+.bk-card select option{color:#111}
+.bk-card input:focus,.bk-card select:focus{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.summary span{color:var(--muted);font-size:.92rem}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.member .ph{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;position:relative;background:var(--bg2);border:1px solid var(--line)}
+.member .ph .inner{position:absolute;inset:-8% 0;background-size:cover;background-position:center;display:grid;place-items:center}
+.member .ph .ini{font-family:var(--head);font-size:clamp(70px,8vw,120px);color:var(--accent);opacity:.8}
+.member .ph.has-img .ini{display:none}
+.member b{display:block;font-family:var(--head);font-size:1.5rem;text-transform:uppercase;margin-top:14px;font-weight:600}
+.member span{color:var(--muted)}
+
+html[lang="ar"] .nav,html[lang="ar"] .btn,html[lang="ar"] .kick,html[lang="ar"] .step > span,html[lang="ar"] .look .n{font-family:var(--body);letter-spacing:0;font-weight:700}
+html[lang="ar"] .logo{letter-spacing:0}
+.foot{padding:60px 0 100px;border-top:1px solid var(--line)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.foot-big{font-family:var(--head);font-size:clamp(56px,9vw,150px);line-height:.9;text-transform:uppercase;color:var(--accent);font-weight:700}
+.foot small{color:var(--muted)}
+.foot a{color:var(--accent-ink)}
+
+@media (max-width:1000px){
+  .nav{display:none}.menu-btn{display:block}
+  .nav.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:6px 24px 16px;border-bottom:1px solid var(--line)}
+  .nav.open a{padding:12px 0;border-top:1px solid var(--line);opacity:1}
+  .hero .wrap{grid-template-columns:1fr auto;gap:20px}
+  .pole{height:300px;width:70px}
+  .price-list{grid-template-columns:1fr}
+  .book .wrap{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .hdr .btn{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .pole{display:none}
+  .team,.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="sc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></g></symbol>
+  <symbol id="face" viewBox="0 0 100 120"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 50c0-24 12-38 28-38s28 14 28 38v12c0 26-14 46-28 46S22 88 22 62z"/><path d="M22 46c4-18 16-28 28-28s24 10 28 28"/><path d="M38 64h6M56 64h6M44 84c4 3 8 3 12 0"/></g></symbol>
+</svg>
+
+<div class="demo-bar" id="demoBar" data-i18n="demo"></div>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a href="#top" class="logo"><svg><use href="#sc"/></svg><span data-i18n="brand"></span></a>
+  <nav class="nav" id="nav"><a href="#services" data-i18n="n1"></a><a href="#looks" data-i18n="n2"></a><a href="#book" data-i18n="n3"></a><a href="#team" data-i18n="n4"></a></nav>
+  <button class="lang" id="langBtn" data-i18n="langBtn"></button>
+  <a href="#book" class="btn btn-a" data-i18n="cta"></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="kick" data-i18n="kick"></span>
+      <h1 class="h"><span data-i18n="h1a"></span><br><span class="gold" data-i18n="h1b"></span></h1>
+      <p data-i18n="heroP"></p>
+      <div class="hero-cta"><a href="#book" class="btn btn-a" data-i18n="cta"></a><a class="btn btn-b js-wa"><svg><use href="#wa"/></svg><span data-i18n="wa"></span></a></div>
+    </div>
+    <div class="pole" aria-hidden="true"><div class="cap"></div><div class="glass"><div class="stripes" id="stripes"></div></div><div class="cap"></div><div class="ball"></div></div>
+  </div>
+  <div class="big-rows" aria-hidden="true"><div class="big-row" id="row1"></div><div class="big-row" id="row2"></div></div>
+</section>
+
+<section class="sec" id="services"><div class="wrap">
+  <div class="sec-h"><div><span class="kick" data-i18n="sKick"></span><h2 class="h" data-i18n="sTitle"></h2></div><p data-i18n="sSub"></p></div>
+  <div class="price-list" id="priceList"></div>
+</div></section>
+
+<section class="sec" id="looks" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><span class="kick" data-i18n="lKick"></span><h2 class="h" data-i18n="lTitle"></h2></div><p data-i18n="lSub"></p></div>
+  <div class="looks" id="looksRow"></div>
+</div></section>
+
+<section class="sec book" id="book"><div class="wrap">
+  <div>
+    <span class="kick" data-i18n="bKick"></span>
+    <h2 class="h" data-i18n="bTitle"></h2>
+    <p class="sub" data-i18n="bSub"></p>
+    <div class="info"><div class="row"><span data-i18n="d1"></span><span data-i18n="t1"></span></div><div class="row"><span data-i18n="d2"></span><span data-i18n="t2"></span></div><div class="row"><span data-i18n="addrT"></span><span data-i18n="addr"></span></div></div>
+  </div>
+  <div class="bk-card rv">
+    <div class="step"><span data-i18n="st1"></span><select id="bSvc"></select></div>
+    <div class="step"><span data-i18n="st2"></span><div class="chips" id="days"></div></div>
+    <div class="step"><span data-i18n="st3"></span><div class="chips" id="times"></div></div>
+    <div class="step"><span data-i18n="st4"></span><div class="two"><input id="bName" data-i18n-ph="ph1"><input id="bPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></div></div>
+    <div class="summary"><span id="bSum"></span><button class="btn btn-a" id="bSend" type="button"><svg><use href="#wa"/></svg><span data-i18n="send"></span></button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="team"><div class="wrap">
+  <div class="sec-h"><div><span class="kick" data-i18n="tKick"></span><h2 class="h" data-i18n="tTitle"></h2></div></div>
+  <div class="team" id="teamGrid"></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-big" data-i18n="brand"></div>
+  <small>© <span id="year"></span> · <span data-i18n="madeBy"></span> <a href="https://nafizaweb.github.io" target="_blank" rel="noopener">Nafiza Web</a></small>
+</div></footer>
+
+<a class="wa-float js-wa" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<div class="picker" id="picker" hidden><span class="lbl" data-i18n="picker"></span></div>
+<div class="theme-flash" id="flash"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(function () {
+const THEMES = {
+  brass:  { name:{ar:"أسود ونحاسي",en:"Black & Brass"}, swatchA:"#111111", bg:"#111111", bg2:"#191817", card:"#1D1C1A", ink:"#EDE6DA", muted:"#9A9286", line:"rgba(237,230,218,.16)", accent:"#C9A46A", accentInk:"#D8B77F", onAccent:"#111111", dark:"#0B0B0B", dark2:"#171717", onDark:"#EDE6DA", mutedDark:"#9A9286", lineDark:"rgba(237,230,218,.16)", pole1:"#C9A46A", pole2:"#6B5A3E" },
+  classic:{ name:{ar:"كلاسيك أحمر",en:"Classic Red"}, swatchA:"#14171F", bg:"#F6F3EE", bg2:"#ECE7DF", card:"#FFFFFF", ink:"#14171F", muted:"#646A76", line:"rgba(20,23,31,.14)", accent:"#C8272D", accentInk:"#A51F24", onAccent:"#FFFFFF", dark:"#14171F", dark2:"#1F232D", onDark:"#F6F3EE", mutedDark:"#A3A8B3", lineDark:"rgba(246,243,238,.14)", pole1:"#C8272D", pole2:"#1F4E9C" },
+  forest: { name:{ar:"أخضر غامق",en:"Forest"}, swatchA:"#142019", bg:"#EEF0EA", bg2:"#E0E4DA", card:"#FAFBF7", ink:"#142019", muted:"#5C6A60", line:"rgba(20,32,25,.14)", accent:"#2F6B4F", accentInk:"#2F6B4F", onAccent:"#FFFFFF", dark:"#142019", dark2:"#1E2C24", onDark:"#EEF0EA", mutedDark:"#9AA89E", lineDark:"rgba(238,240,234,.14)", pole1:"#2F6B4F", pole2:"#B88A3E" },
+  teal:   { name:{ar:"رمادي وتركواز",en:"Slate & Teal"}, swatchA:"#0F1719", bg:"#0F1719", bg2:"#152022", card:"#192628", ink:"#E6EEEF", muted:"#8FA2A5", line:"rgba(230,238,239,.16)", accent:"#2BB3A3", accentInk:"#4CCBBB", onAccent:"#0F1719", dark:"#0A1012", dark2:"#131D1F", onDark:"#E6EEEF", mutedDark:"#8FA2A5", lineDark:"rgba(230,238,239,.16)", pole1:"#2BB3A3", pole2:"#E6EEEF" }
+};
+const SVC = [
+  { ar:["قص شعر","مع غسيل وتسريحة","30 دقيقة"], en:["Haircut","With wash and styling","30 min"], p:150 },
+  { ar:["دقن","تحديد وتهذيب بالموس","20 دقيقة"], en:["Beard","Shape-up and straight-razor trim","20 min"], p:80 },
+  { ar:["قص + دقن","الباكدج الكامل","45 دقيقة"], en:["Cut + beard","The full package","45 min"], p:200 },
+  { ar:["فيد","سكين فيد أو لو فيد","40 دقيقة"], en:["Fade","Skin fade or low fade","40 min"], p:180 },
+  { ar:["تنظيف بشرة","ماسك وبخار","30 دقيقة"], en:["Facial","Mask and steam","30 min"], p:250 },
+  { ar:["صبغة","لون طبيعي أو تغطية الشيب","60 دقيقة"], en:["Colour","Natural tone or grey cover","60 min"], p:350 },
+  { ar:["بروتين","فرد وعلاج للشعر","90 دقيقة"], en:["Keratin","Smoothing treatment","90 min"], p:900 },
+  { ar:["قص أطفال","تحت 12 سنة","25 دقيقة"], en:["Kids cut","Under 12","25 min"], p:100 }
+];
+const LOOKS = { ar:["سكين فيد","كرو كت","تكستشرد كروب","دقن منحوتة","سلك باك"], en:["Skin fade","Crew cut","Textured crop","Sculpted beard","Slick back"] };
+const TEAM = [ { ar:["كريم","مؤسس وباربر أول"], en:["Karim","Founder & master barber"] }, { ar:["يوسف","متخصص فيد"], en:["Youssef","Fade specialist"] }, { ar:["مازن","دقن وعناية"], en:["Mazen","Beard & grooming"] } ];
+const TIMES = ["12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00"];
+const BUSY = [1, 4, 7]; // demo: some slots already booked
+const I18N = {
+  ar: {
+    title:"استوديو مِقص — باربر", brand:"مِقص", demo:"نموذج تجريبي من نافذة ويب — الأسماء والأسعار للعرض فقط", langBtn:"EN",
+    n1:"الخدمات", n2:"الستايلات", n3:"احجز", n4:"الفريق", cta:"احجز معادك", wa:"واتساب",
+    kick:"باربر · المعادي", h1a:"قصة نضيفة،", h1b:"من غير طابور.",
+    heroP:"احجز معادك أونلاين في 30 ثانية، وتعالى في وقتك بالظبط. باربرز محترفين، أدوات متعقمة، وقهوة على حسابنا.",
+    rows:"قص,دقن,ستايل,فيد",
+    sKick:"الخدمات", sTitle:"قائمة الأسعار", sSub:"أسعار ثابتة ومعلنة، مفيش مفاجآت عند الدفع.", egp:"ج",
+    lKick:"الستايلات", lTitle:"اختار ستايلك", lSub:"اسحب وشوف الستايلات اللي بنعملها. صور شغلنا الحقيقي بتتحط هنا.",
+    bKick:"الحجز", bTitle:"احجز في 30 ثانية", bSub:"اختار الخدمة واليوم والساعة، والحجز يوصلنا على واتساب.",
+    d1:"السبت – الخميس", t1:"12 ظهراً – 11 مساءً", d2:"الجمعة", t2:"4 عصراً – 11 مساءً", addrT:"العنوان", addr:"شارع 9، المعادي",
+    st1:"1 · الخدمة", st2:"2 · اليوم", st3:"3 · الساعة", st4:"4 · بياناتك", ph1:"الاسم", send:"تأكيد الحجز",
+    pick:"اختار اليوم والساعة", sum:"{s} · {d} · {t}", today:"النهارده",
+    tKick:"الفريق", tTitle:"الإيدين اللي هتظبطك",
+    madeBy:"تصميم", picker:"جرّب ألوان علامتك", waHello:"أهلاً، عايز أحجز معاد", msgTitle:"حجز جديد ✂️",
+    mSvc:"الخدمة", mDay:"اليوم", mTime:"الساعة", mName:"الاسم", mPhone:"الموبايل"
+  },
+  en: {
+    title:"Miqas Studio — Barber", brand:"Miqas", demo:"Demo by Nafiza Web — names and prices are samples only", langBtn:"عربي",
+    n1:"Services", n2:"Styles", n3:"Book", n4:"Team", cta:"Book a chair", wa:"WhatsApp",
+    kick:"Barbershop · Maadi", h1a:"A clean cut,", h1b:"no queue.",
+    heroP:"Book online in 30 seconds and walk in right on time. Skilled barbers, sterilised tools, and coffee on us.",
+    rows:"Cut,Beard,Style,Fade",
+    sKick:"Services", sTitle:"Price list", sSub:"Fixed, published prices. No surprises at checkout.", egp:"EGP",
+    lKick:"Styles", lTitle:"Pick your style", lSub:"Swipe through the styles we do. Photos of our real work go here.",
+    bKick:"Booking", bTitle:"Book in 30 seconds", bSub:"Pick a service, day and time, and the booking reaches us on WhatsApp.",
+    d1:"Sat – Thu", t1:"12 PM – 11 PM", d2:"Friday", t2:"4 PM – 11 PM", addrT:"Address", addr:"Road 9, Maadi",
+    st1:"1 · Service", st2:"2 · Day", st3:"3 · Time", st4:"4 · Your details", ph1:"Name", send:"Confirm booking",
+    pick:"Pick a day and time", sum:"{s} · {d} · {t}", today:"Today",
+    tKick:"Team", tTitle:"The hands behind the chair",
+    madeBy:"Designed by", picker:"Try your brand colours", waHello:"Hello, I'd like to book a chair", msgTitle:"New booking ✂️",
+    mSvc:"Service", mDay:"Day", mTime:"Time", mName:"Name", mPhone:"Mobile"
+  }
+};
+
+let C, day = null, time = null;
+function summary() {
+  const s = Kit.$("#bSvc").selectedOptions[0];
+  Kit.$("#bSum").textContent = (day && time) ? C.t("sum", { s: s ? s.textContent : "", d: day.label, t: time }) : C.t("pick");
+}
+C = Kit.create({
+  id: "barber", themes: THEMES, i18n: I18N,
+  onRender(c) {
+    C = c;
+    const { $, el, t, lang, fmt } = c;
+    [["#row1", 0], ["#row2", 1]].forEach(([id, off]) => {
+      const r = $(id); r.textContent = ""; const w = t("rows").split(",");
+      for (let i = 0; i < 10; i++) r.appendChild(el("span", (i + off) % 3 === 0 ? "f" : "", w[(i + off) % w.length]));
+    });
+    const pl = $("#priceList"); pl.textContent = "";
+    SVC.forEach(s => { const r = el("div", "pl rv"); r.append(el("b", "", s[lang][0]), el("i"), el("span", "pr", `${fmt(s.p)} ${t("egp")}`), el("small", "", `${s[lang][1]} · ${s[lang][2]}`)); pl.appendChild(r); });
+    const lr = $("#looksRow"); lr.textContent = "";
+    LOOKS[lang].forEach((n, i) => {
+      const d = el("div", "look"); d.dataset.img = `images/look-${i + 1}.jpg`;
+      const inner = el("div", "inner"), art = el("div", "art"); art.innerHTML = '<svg viewBox="0 0 100 120"><use href="#face"/></svg>';
+      d.append(inner, art, el("span", "n", "0" + (i + 1)), el("b", "", n)); lr.appendChild(d);
+      const im = new Image(); im.onload = () => { inner.style.backgroundImage = `url("${d.dataset.img}")`; d.classList.add("has-img"); }; im.src = d.dataset.img;
+    });
+    const sel = $("#bSvc"); sel.textContent = ""; SVC.forEach(s => sel.appendChild(el("option", "", `${s[lang][0]} — ${fmt(s.p)} ${t("egp")}`)));
+    sel.onchange = summary;
+    const dy = $("#days"); dy.textContent = "";
+    const loc = lang === "ar" ? "ar-EG" : "en-GB";
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(); dt.setDate(dt.getDate() + i);
+      const wd = i === 0 ? t("today") : dt.toLocaleDateString(loc, { weekday: "short" });
+      const num = dt.toLocaleDateString(loc, { day: "numeric", month: "short" });
+      const b = el("button", "chip"); b.type = "button"; b.append(wd, el("small", "", num));
+      const label = `${wd} ${num}`;
+      b.setAttribute("aria-pressed", !!day && day.i === i);
+      b.onclick = () => { day = { i, label }; Kit.$$("#days .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); summary(); };
+      dy.appendChild(b);
+      if (day && day.i === i) day.label = label;
+    }
+    const tm = $("#times"); tm.textContent = "";
+    TIMES.forEach((x, i) => { const b = el("button", "chip", x); b.type = "button"; b.dir = "ltr"; b.disabled = BUSY.includes(i); b.setAttribute("aria-pressed", time === x);
+      b.onclick = () => { time = x; Kit.$$("#times .chip").forEach(y => y.setAttribute("aria-pressed", y === b)); summary(); }; tm.appendChild(b); });
+    summary();
+    const tg = $("#teamGrid"); tg.textContent = "";
+    TEAM.forEach((m, i) => { const d = el("div", "member rv"); const ph = el("div", "ph"); const inner = el("div", "inner"); inner.dataset.par = 6; inner.appendChild(el("span", "ini", m[lang][0].charAt(0))); ph.appendChild(inner);
+      const im = new Image(); im.onload = () => { inner.style.backgroundImage = `url(images/team-${i + 1}.jpg)`; ph.classList.add("has-img"); }; im.src = `images/team-${i + 1}.jpg`;
+      d.append(ph, el("b", "", m[lang][0]), el("span", "", m[lang][1])); tg.appendChild(d); });
+  },
+  motion(c, m) {
+    const { desk } = m, rtl = c.rtl;
+    gsap.from(".hero h1 > span", { yPercent: 100, opacity: 0, duration: 1, stagger: .12, ease: "power4.out" });
+    gsap.from([".hero .kick", ".hero p", ".hero-cta"], { y: 20, opacity: 0, duration: .8, stagger: .07, delay: .3, ease: "power3.out" });
+    gsap.from(".pole", { y: -80, opacity: 0, duration: 1.2, ease: "bounce.out", delay: .2 });
+    const dir = rtl ? 1 : -1;
+    gsap.fromTo("#row1", { x: 0 }, { x: dir * 600, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.fromTo("#row2", { x: dir * 600 }, { x: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".pole .glass", { scaleY: 1.06, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.from(".look", { x: rtl ? -80 : 80, opacity: 0, stagger: .08, duration: .9, ease: "power3.out", scrollTrigger: { trigger: "#looksRow", start: "top 85%" } });
+    gsap.from(".member .ph", { clipPath: "inset(100% 0 0 0)", stagger: .12, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#teamGrid", start: "top 80%" } });
+    Kit.$$(".sec-h h2, .book h2").forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 88%" } }));
+    gsap.from(".foot-big", { yPercent: 60, opacity: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: ".foot", start: "top 92%" } });
+  }
+});
+
+Kit.$("#bSend").onclick = () => {
+  if (!day || !time) { summary(); Kit.$("#bSum").animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 300 }); return; }
+  const s = Kit.$("#bSvc").selectedOptions[0].textContent;
+  const lines = [C.t("msgTitle"), `${C.t("mSvc")}: ${s}`, `${C.t("mDay")}: ${day.label}`, `${C.t("mTime")}: ${time}`, `${C.t("mName")}: ${Kit.$("#bName").value || "-"}`, `${C.t("mPhone")}: ${Kit.$("#bPhone").value || "-"}`];
+  window.open(`https://wa.me/${C.phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+};
+})();
+</script>
+</body>
+</html>
