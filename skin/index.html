@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نَضرة للجلدية والتجميل</title>
+<meta name="description" content="عيادة جلدية وتجميل — نموذج من نافذة ويب">
+<meta name="theme-color" content="#2B1D1F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/kit.css">
+<script>window.SITE_CONFIG = { showDemoBanner: true, showThemePicker: true, theme: "pearl", customTheme: null };</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<style>
+:root{--head:"Readex Pro",sans-serif;--body:"Readex Pro",sans-serif;--r:28px}
+html[lang="en"]{--head:"Fraunces",serif;--body:"DM Sans",sans-serif}
+body{font-family:var(--body);font-weight:300}
+.h{font-family:var(--head);font-weight:400;line-height:1.12;letter-spacing:-.02em}
+html[lang="ar"] .h{font-weight:300;letter-spacing:0;line-height:1.25}
+b,strong{font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:500;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.dark .tag{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+.btn-a{background:var(--ink);color:var(--bg)}
+.btn-b{border-color:var(--line)}
+.dark .btn-b{border-color:var(--line-dark)}
+
+.hdr{position:sticky;top:0;z-index:50;transition:background .35s,box-shadow .35s}
+.hdr.scrolled{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:78px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:500;font-size:1.25rem}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--accent);position:relative}
+.logo i::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
+.nav{display:flex;gap:28px;margin-inline-start:auto;font-size:.92rem}
+.nav a{opacity:.7}.nav a:hover{opacity:1}
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:.85rem}
+.hdr .btn{min-height:44px;padding:0 20px;font-size:.9rem}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none}
+.menu-btn span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 78px);display:flex;align-items:center;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,5.2vw,84px);margin:20px 0 24px}
+.hero h1 em{font-style:normal;color:var(--accent-ink)}
+html[lang="en"] .hero h1 em{font-style:italic}
+.hero p{font-size:clamp(16px,1.25vw,19px);color:var(--muted);max-width:470px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.orb-box{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
+.orb{position:absolute;inset:8%;border-radius:50%;background:var(--accent);opacity:.9}
+.orb2{position:absolute;inset:24%;border-radius:50%;background:var(--bg2)}
+.orb3{position:absolute;inset:36%;border-radius:50%;background:var(--card);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.orb-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.drop{position:absolute;width:18%;aspect-ratio:1;border-radius:50% 50% 50% 0;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:500;text-align:center;padding:6px;line-height:1.3;box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
+.drop.d1{top:6%;inset-inline-end:8%;transform:rotate(-45deg)}.drop.d1 span{transform:rotate(45deg)}
+.drop.d2{bottom:10%;inset-inline-start:4%;width:22%;border-radius:50% 0 50% 50%}
+.drop.d3{bottom:2%;inset-inline-end:22%;width:15%;border-radius:0 50% 50% 50%}
+.orb-label{position:absolute;inset:36%;display:grid;place-items:center;text-align:center;font-family:var(--head);font-size:clamp(14px,1.3vw,18px);color:var(--ink);padding:10%}
+.orb-label b{display:block;font-size:clamp(30px,3vw,46px);font-weight:400;line-height:1}
+
+/* manifesto */
+.mf{padding:clamp(90px,13vw,180px) 0}
+.mf p{font-family:var(--head);font-size:clamp(28px,3.6vw,54px);line-height:1.35;max-width:1050px;margin-top:24px}
+html[lang="ar"] .mf p{font-weight:300}
+
+/* layers */
+.dark{background:var(--dark);color:var(--on-dark)}
+.layers{position:relative}
+.layers .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;min-height:100svh;padding-block:100px 60px}
+.layers h2{font-size:clamp(30px,3.3vw,52px);margin:14px 0 18px}
+.layers .sub{color:var(--muted-dark);max-width:440px}
+.skin-svg{direction:ltr;width:100%;max-width:560px;justify-self:center;overflow:visible}
+.skin-svg .ly{transition:opacity .4s}
+.skin-svg text{font-family:var(--body);font-size:13px;fill:var(--on-dark)}
+.lay-list{margin-top:34px;display:flex;flex-direction:column}
+.lay{border-top:1px solid var(--line-dark);padding:18px 0;opacity:.35;transition:opacity .4s}
+.lay.on{opacity:1}
+.lay .k{font-size:.78rem;color:var(--accent);letter-spacing:.1em}
+.lay b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(20px,1.8vw,26px);margin:2px 0 6px}
+.lay ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.lay li{font-size:.82rem;border:1px solid var(--line-dark);border-radius:999px;padding:4px 12px;color:var(--muted-dark)}
+.lay.on li{color:var(--on-dark);border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+
+/* treatments */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
+.sec-h h2{font-size:clamp(34px,4.4vw,66px);margin-top:12px;max-width:720px}
+.sec-h p{max-width:380px;color:var(--muted)}
+.tr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tr{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;min-height:250px;display:flex;flex-direction:column;overflow:hidden;transition:transform .4s,background .4s,color .4s}
+.tr::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.14;top:-60px;inset-inline-end:-50px;transition:transform .6s}
+.tr:hover{transform:translateY(-6px)}
+.tr:hover::before{transform:scale(3.2)}
+.tr .n{font-size:.78rem;color:var(--muted)}
+.tr h3{font-family:var(--head);font-weight:400;font-size:1.45rem;margin:auto 0 8px;line-height:1.25;position:relative}
+.tr p{font-size:.88rem;color:var(--muted);position:relative}
+.tr .pr{margin-top:16px;font-weight:600;font-size:.9rem;color:var(--accent-ink);position:relative}
+
+/* packages */
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.pk{border-radius:var(--r);padding:34px 30px;background:var(--bg2);display:flex;flex-direction:column}
+.pk.feat{background:var(--dark);color:var(--on-dark)}
+.pk .lbl{font-size:.8rem;color:var(--accent-ink);font-weight:600;letter-spacing:.06em}
+.pk.feat .lbl{color:var(--accent)}
+.pk h3{font-family:var(--head);font-weight:400;font-size:1.8rem;margin:8px 0 18px}
+.pk .price{display:flex;align-items:baseline;gap:8px;margin-bottom:22px}
+.pk .price b{font-family:var(--head);font-weight:400;font-size:clamp(46px,4.4vw,64px);line-height:1}
+.pk .price span{color:var(--muted)}
+.pk.feat .price span{color:var(--muted-dark)}
+.pk ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;font-size:.93rem}
+.pk li{display:flex;gap:10px;align-items:center}
+.pk li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.pk .btn{margin-top:auto}
+.pk.feat .btn{background:var(--accent);color:var(--on-accent)}
+
+/* doctor */
+.doc .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:center}
+.doc-photo{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--bg2)}
+.doc-photo .inner{position:absolute;inset:-10% 0;background-size:cover;background-position:center;display:grid;place-items:center}
+.doc-photo .ph{width:46%;aspect-ratio:1;border-radius:50%;background:var(--accent);opacity:.5}
+.doc-photo.has-img .ph,.doc-photo.has-img .hint{display:none}
+.doc-photo .hint{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--muted)}
+.doc h2{font-size:clamp(36px,4.4vw,62px);margin:12px 0 4px}
+.doc .spec{color:var(--accent-ink);font-weight:500}
+.quals{list-style:none;margin-top:28px}
+.quals li{padding:15px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.quals li::before{content:"✦";color:var(--accent);font-size:.8rem}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--head);font-size:1.25rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent-ink);font-size:1.5rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);margin-top:12px;max-width:700px}
+
+/* booking */
+.book .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px)}
+.book h2{font-size:clamp(34px,4.2vw,62px);margin:12px 0 10px}
+.book .sub{color:var(--muted-dark)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;color:var(--muted-dark)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid var(--line-dark);padding:10px 0;color:var(--on-dark);outline:none;border-radius:0}
+.field select option{color:#111}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.book form .btn{margin-top:28px;width:100%;background:var(--accent);color:var(--on-accent)}
+.info{border:1px solid var(--line-dark);border-radius:var(--r);padding:28px;margin-bottom:16px}
+.info h3{font-size:.8rem;color:var(--muted-dark);font-weight:400;letter-spacing:.08em;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line-dark)}
+.row:first-of-type{border-top:0}
+.foot{padding:60px 0 90px;border-top:1px solid var(--line-dark);margin-top:80px}
+.foot-big{font-family:var(--head);font-weight:300;font-size:clamp(56px,11vw,170px);line-height:1;color:var(--accent)}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:30px;font-size:.85rem;color:var(--muted-dark)}
+.foot-row a{color:var(--accent)}
+
+@media (max-width:1000px){
+  .nav{display:none}.menu-btn{display:block}
+  .nav.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:6px 24px 16px;border-bottom:1px solid var(--line)}
+  .nav.open a{padding:12px 0;border-top:1px solid var(--line);opacity:1}
+  .hero .wrap{grid-template-columns:1fr;padding-block:10px 60px}
+  .orb-box{order:-1;max-width:360px;width:80%}
+  .layers .wrap{grid-template-columns:1fr;min-height:auto}
+  .lay{opacity:1}
+  .tr-grid{grid-template-columns:1fr 1fr}
+  .pk-grid{grid-template-columns:1fr}
+  .doc .wrap,.book .wrap{grid-template-columns:1fr}
+  .doc-photo{max-width:400px}
+}
+@media (max-width:560px){
+  .hdr .btn{display:none}
+  .tr-grid,.fgrid{grid-template-columns:1fr}
+  .tr{min-height:200px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol></svg>
+
+<div class="demo-bar" id="demoBar" data-i18n="demo"></div>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a href="#top" class="logo"><i></i><span data-i18n="brand"></span></a>
+  <nav class="nav" id="nav"><a href="#layers" data-i18n="n1"></a><a href="#treat" data-i18n="n2"></a><a href="#packages" data-i18n="n3"></a><a href="#doctor" data-i18n="n4"></a><a href="#book" data-i18n="n5"></a></nav>
+  <button class="lang" id="langBtn" data-i18n="langBtn"></button>
+  <a href="#book" class="btn btn-a" data-i18n="cta"></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div class="hero-copy">
+    <span class="tag" data-i18n="heroTag"></span>
+    <h1 class="h"><span data-i18n="h1a"></span><br><em data-i18n="h1b"></em></h1>
+    <p data-i18n="heroP"></p>
+    <div class="hero-cta"><a href="#book" class="btn btn-a" data-i18n="cta"></a><a class="btn btn-b js-wa"><svg><use href="#wa"/></svg><span data-i18n="wa"></span></a></div>
+  </div>
+  <div class="orb-box" aria-hidden="true">
+    <div class="orb-ring"></div><div class="orb"></div><div class="orb2"></div><div class="orb3"></div>
+    <div class="orb-label"><div><b data-count="12" data-suffix="+">12+</b><span data-i18n="orbL"></span></div></div>
+    <div class="drop d1"><span data-i18n="drop1"></span></div>
+    <div class="drop d2"><span data-i18n="drop2"></span></div>
+    <div class="drop d3"><span data-i18n="drop3"></span></div>
+  </div>
+</div></section>
+
+<section class="mf"><div class="wrap"><span class="tag" data-i18n="mfTag"></span><p data-words="mf"></p></div></section>
+
+<section class="dark layers" id="layers"><div class="wrap">
+  <div>
+    <span class="tag" data-i18n="lyTag"></span>
+    <h2 class="h" data-i18n="lyTitle"></h2>
+    <p class="sub" data-i18n="lySub"></p>
+    <div class="lay-list" id="layList"></div>
+  </div>
+  <svg class="skin-svg" id="skinSvg" viewBox="0 0 520 460" aria-hidden="true">
+    <g class="ly" data-l="2"><path d="M0 300 C120 280 200 320 280 300 S440 280 520 300 V460 H0Z" style="fill:color-mix(in srgb,var(--accent) 22%,var(--dark2))"/>
+      <g style="fill:color-mix(in srgb,var(--accent) 40%,var(--dark2))"><circle cx="70" cy="380" r="34"/><circle cx="150" cy="400" r="40"/><circle cx="240" cy="378" r="30"/><circle cx="330" cy="404" r="42"/><circle cx="430" cy="382" r="36"/></g></g>
+    <g class="ly" data-l="1"><path d="M0 170 C110 150 210 190 300 170 S450 150 520 170 V300 C440 280 360 320 280 300 S120 280 0 300Z" style="fill:color-mix(in srgb,var(--accent) 45%,var(--dark2))"/>
+      <g style="stroke:color-mix(in srgb,var(--accent) 80%,#fff)" stroke-width="1.5" fill="none" opacity=".7"><path d="M40 260 q30 -40 60 0 t60 0"/><path d="M200 250 q30 -40 60 0 t60 0"/><path d="M360 262 q30 -40 60 0 t60 0"/></g></g>
+    <g class="ly" data-l="0"><path d="M0 110 C120 90 210 130 300 110 S450 92 520 110 V170 C450 150 390 190 300 170 S110 150 0 170Z" style="fill:var(--accent)"/>
+      <path d="M0 110 C120 90 210 130 300 110 S450 92 520 110" fill="none" style="stroke:var(--on-dark)" stroke-width="1.5" opacity=".6"/></g>
+    <g id="beam"><line x1="260" y1="0" x2="260" y2="120" style="stroke:var(--on-dark)" stroke-width="2" stroke-dasharray="4 6"/><circle cx="260" cy="120" r="7" style="fill:var(--on-dark)"/><circle cx="260" cy="120" r="18" fill="none" style="stroke:var(--on-dark)" opacity=".4"/></g>
+    <text x="510" y="146" text-anchor="end" data-t="ly0"></text>
+    <text x="510" y="246" text-anchor="end" data-t="ly1"></text>
+    <text x="510" y="440" text-anchor="end" data-t="ly2"></text>
+  </svg>
+</div></section>
+
+<section class="sec" id="treat"><div class="wrap">
+  <div class="sec-h"><div><span class="tag" data-i18n="trTag"></span><h2 class="h" data-i18n="trTitle"></h2></div><p data-i18n="trSub"></p></div>
+  <div class="tr-grid" id="trGrid"></div>
+</div></section>
+
+<section class="sec" id="packages" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><span class="tag" data-i18n="pkTag"></span><h2 class="h" data-i18n="pkTitle"></h2></div><p data-i18n="pkSub"></p></div>
+  <div class="pk-grid" id="pkGrid"></div>
+</div></section>
+
+<section class="sec doc" id="doctor" style="padding-top:0"><div class="wrap">
+  <div class="doc-photo" data-img="images/doctor.jpg"><div class="inner" data-par="7"><div class="ph"></div></div><span class="hint" data-i18n="docHint"></span></div>
+  <div>
+    <span class="tag" data-i18n="docTag"></span>
+    <h2 class="h" data-i18n="docName"></h2>
+    <div class="spec" data-i18n="docSpec"></div>
+    <ul class="quals"><li class="rv" data-i18n="q1"></li><li class="rv" data-i18n="q2"></li><li class="rv" data-i18n="q3"></li><li class="rv" data-i18n="q4"></li></ul>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><span class="tag" data-i18n="faqTag"></span><h2 class="h" data-i18n="faqTitle"></h2></div></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="dark sec book" id="book">
+  <div class="wrap">
+    <form data-wa>
+      <span class="tag" data-i18n="bkTag"></span>
+      <h2 class="h" data-i18n="bkTitle"></h2>
+      <p class="sub" data-i18n="bkSub"></p>
+      <div class="fgrid">
+        <div class="field"><label for="f1" data-i18n="fName"></label><input id="f1" name="name" required></div>
+        <div class="field"><label for="f2" data-i18n="fPhone"></label><input id="f2" name="phone" type="tel" dir="ltr" required></div>
+        <div class="field"><label for="f3" data-i18n="fSvc"></label><select id="f3" name="service"></select></div>
+        <div class="field"><label for="f4" data-i18n="fDay"></label><input id="f4" name="day" type="date"></div>
+      </div>
+      <button class="btn" type="submit"><svg><use href="#wa"/></svg><span data-i18n="send"></span></button>
+    </form>
+    <div>
+      <div class="info"><h3 data-i18n="hours"></h3><div class="row"><span data-i18n="d1"></span><span data-i18n="t1"></span></div><div class="row"><span data-i18n="d2"></span><span data-i18n="t2"></span></div></div>
+      <div class="info"><h3 data-i18n="addrT"></h3><div data-i18n="addr"></div></div>
+    </div>
+  </div>
+  <footer class="wrap foot">
+    <div class="foot-big" data-i18n="brand"></div>
+    <div class="foot-row"><span>© <span id="year"></span> <span data-i18n="brand"></span></span><span><span data-i18n="madeBy"></span> <a href="https://nafizaweb.github.io" target="_blank" rel="noopener">Nafiza Web</a></span></div>
+  </footer>
+</section>
+</main>
+
+<a class="wa-float js-wa" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<div class="picker" id="picker" hidden><span class="lbl" data-i18n="picker"></span></div>
+<div class="theme-flash" id="flash"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="../kit/kit.js"></script>
+<script>
+(function () {
+const THEMES = {
+  pearl:  { name:{ar:"لؤلؤي ووردي",en:"Pearl & Rose"}, bg:"#F7F1EE", bg2:"#EFE3DE", card:"#FFFAF8", ink:"#2B1D1F", muted:"#85706F", line:"rgba(43,29,31,.12)", accent:"#C98B7B", accentInk:"#97594B", onAccent:"#2B1D1F", dark:"#2B1D1F", dark2:"#3B2A2C", onDark:"#F7EDEA", mutedDark:"#BBA4A1", lineDark:"rgba(247,237,234,.14)" },
+  sage:   { name:{ar:"أخضر هادي",en:"Sage"}, bg:"#F1F2EC", bg2:"#E2E5DA", card:"#FBFCF8", ink:"#1E2A22", muted:"#66705F", line:"rgba(30,42,34,.12)", accent:"#8FA58A", accentInk:"#52694E", onAccent:"#1E2A22", dark:"#1E2A22", dark2:"#2B3A30", onDark:"#EEF1E8", mutedDark:"#A3AF9E", lineDark:"rgba(238,241,232,.14)" },
+  lilac:  { name:{ar:"ليلكي",en:"Lilac"}, bg:"#F4F1F7", bg2:"#E7E1EF", card:"#FCFBFE", ink:"#241B33", muted:"#6F6680", line:"rgba(36,27,51,.12)", accent:"#A48BD0", accentInk:"#6B529A", onAccent:"#241B33", dark:"#241B33", dark2:"#332846", onDark:"#F1EDF7", mutedDark:"#B2A7C6", lineDark:"rgba(241,237,247,.14)" },
+  mocha:  { name:{ar:"موكا",en:"Mocha"}, bg:"#F3EEE8", bg2:"#E7DED3", card:"#FCF9F5", ink:"#231A14", muted:"#7A6B5E", line:"rgba(35,26,20,.12)", accent:"#B08665", accentInk:"#7A5A40", onAccent:"#231A14", dark:"#231A14", dark2:"#33271F", onDark:"#F4EDE6", mutedDark:"#B9A898", lineDark:"rgba(244,237,230,.14)" }
+};
+const LAYERS = [
+  { ar:{n:"الطبقة السطحية",l:["هيدرافيشيال","تقشير كيميائي","علاج التصبغات"]}, en:{n:"Epidermis",l:["HydraFacial","Chemical peel","Pigmentation care"]} },
+  { ar:{n:"الأدمة",l:["ميزوثيرابي","بلازما PRP","فراكشنال ليزر"]}, en:{n:"Dermis",l:["Mesotherapy","PRP plasma","Fractional laser"]} },
+  { ar:{n:"الطبقة العميقة",l:["فيلر","نحت القوام","إذابة الدهون"]}, en:{n:"Deep layer",l:["Fillers","Body contouring","Fat dissolving"]} }
+];
+const TREAT = [
+  { ar:["ليزر إزالة الشعر","جلسات أقل بأحدث جهاز، لكل أنواع البشرة."], en:["Laser hair removal","Fewer sessions on the latest device, for every skin type."], p:600 },
+  { ar:["هيدرافيشيال","تنظيف عميق ونضارة فورية في 45 دقيقة."], en:["HydraFacial","Deep cleanse and instant glow in 45 minutes."], p:900 },
+  { ar:["بوتوكس","تجاعيد أقل بنتيجة طبيعية مش متجمدة."], en:["Botox","Softer lines with a natural, never frozen, look."], p:2500 },
+  { ar:["فيلر","تحديد الشفايف والخدود بلمسة بسيطة."], en:["Fillers","Define lips and cheeks with a light touch."], p:3500 },
+  { ar:["بلازما PRP","للبشرة والشعر، من دمك أنت."], en:["PRP plasma","For skin and hair, from your own blood."], p:1200 },
+  { ar:["علاج حب الشباب","خطة كاملة للحبوب وآثارها."], en:["Acne treatment","A full plan for breakouts and their marks."], p:500 },
+  { ar:["تقشير كيميائي","بشرة أنعم ولون موحد."], en:["Chemical peel","Smoother skin and an even tone."], p:700 },
+  { ar:["علاج التصبغات","للكلف والبقع والهالات."], en:["Pigmentation","For melasma, spots and dark circles."], p:800 }
+];
+const PACKS = [
+  { ar:{l:"للبداية",n:"باقة النضارة",i:["هيدرافيشيال","تقشير خفيف","ماسك مهدئ"],u:"جنيه"}, en:{l:"STARTER",n:"Glow package",i:["HydraFacial","Light peel","Calming mask"],u:"EGP"}, p:1500 },
+  { ar:{l:"الأكثر طلباً",n:"باقة العروسة",i:["3 جلسات هيدرافيشيال","بلازما للوش","ليزر 3 مناطق","استشارة مجانية"],u:"جنيه"}, en:{l:"MOST POPULAR",n:"Bridal package",i:["3 HydraFacials","Face PRP","Laser for 3 areas","Free consultation"],u:"EGP"}, p:6500, feat:true },
+  { ar:{l:"توفير",n:"ليزر 6 جلسات",i:["منطقة كاملة","متابعة بعد كل جلسة","جلسة سابعة هدية"],u:"جنيه"}, en:{l:"SAVE",n:"6 laser sessions",i:["One full area","Follow-up after each session","7th session free"],u:"EGP"}, p:3000 }
+];
+const FAQ = [
+  { ar:["الليزر بيوجع؟","معظم الناس بتحس بسخونة خفيفة بس، والجهاز فيه تبريد."], en:["Does laser hurt?","Most people feel only mild warmth, and the device has built-in cooling."] },
+  { ar:["النتيجة بتبان امتى؟","الهيدرافيشيال من أول جلسة. البوتوكس من 3 لـ7 أيام. الليزر محتاج كذا جلسة."], en:["When will I see results?","HydraFacial from the first session, Botox in 3–7 days, laser needs several sessions."] },
+  { ar:["محتاج أعمل حاجة قبل الجلسة؟","الدكتورة بتبعتلك تعليمات بسيطة على واتساب بعد الحجز."], en:["Do I need to prepare?","The doctor sends you simple instructions on WhatsApp after booking."] },
+  { ar:["فيه تقسيط؟","أيوه، على الباقات الكبيرة."], en:["Can I pay in installments?","Yes, on the larger packages."] }
+];
+const I18N = {
+  ar: {
+    title:"نَضرة للجلدية والتجميل", brand:"نَضرة", demo:"نموذج تجريبي من نافذة ويب — الأسماء والأرقام للعرض فقط", langBtn:"EN",
+    n1:"طبقات البشرة", n2:"العلاجات", n3:"الباقات", n4:"الدكتورة", n5:"الحجز", cta:"احجزي استشارة", wa:"واتساب",
+    heroTag:"جلدية · تجميل · ليزر", h1a:"بشرتك،", h1b:"في أحسن حالاتها.",
+    heroP:"خطة علاج على مقاس بشرتك، بأجهزة حديثة ودكتورة متخصصة. من غير وعود مبالغ فيها، ومن غير أسعار مفاجئة.",
+    orbL:"سنة خبرة", drop1:"نتيجة طبيعية", drop2:"أجهزة معتمدة", drop3:"تقسيط",
+    mfTag:"فلسفتنا", mf:"كل بشرة ليها حكاية. بنبدأ *بالتشخيص* مش بالبيع، وبنختار العلاج اللي بشرتك محتاجاه فعلاً، عشان النتيجة تبان *طبيعية* وتفضل.",
+    lyTag:"علاج بالطبقة", lyTitle:"كل مشكلة ليها طبقة، ولكل طبقة علاجها", lySub:"انزلي بالراحة وشوفي إزاي بنختار العلاج حسب عمق المشكلة.",
+    ly0:"سطحية", ly1:"الأدمة", ly2:"عميقة",
+    trTag:"العلاجات", trTitle:"علاجات بنتايج تتشاف", trSub:"الأسعار تقريبية للجلسة، والسعر النهائي بيتحدد بعد الكشف.",
+    from:"الجلسة من {n} ج",
+    pkTag:"الباقات", pkTitle:"باقات بتوفر عليكي", pkSub:"اختاري الباقة واحجزيها على واتساب في دقيقة.", choose:"احجزي الباقة",
+    docTag:"الدكتورة", docName:"د. اسم الدكتورة", docSpec:"استشاري الجلدية والتجميل والليزر", docHint:"صورة الدكتورة: images/doctor.jpg",
+    q1:"ماجستير الأمراض الجلدية", q2:"زمالة الليزر والتجميل", q3:"عضو الجمعية المصرية للجلدية", q4:"خبرة أكتر من 12 سنة",
+    faqTag:"أسئلة", faqTitle:"أسئلة بتتسأل كتير",
+    bkTag:"الحجز", bkTitle:"احجزي استشارتك", bkSub:"املي البيانات والحجز هيوصل للعيادة على واتساب.",
+    fName:"الاسم", fPhone:"رقم الموبايل", fSvc:"العلاج", fDay:"اليوم المناسب", send:"ابعتي الحجز على واتساب",
+    hours:"المواعيد", d1:"السبت – الخميس", t1:"12 ظهراً – 9 مساءً", d2:"الجمعة", t2:"إجازة",
+    addrT:"العنوان", addr:"شارع التسعين، التجمع الخامس، القاهرة",
+    madeBy:"تصميم", picker:"جرّب ألوان علامتك",
+    waHello:"أهلاً، عايزة أحجز استشارة", msgTitle:"حجز جديد ✨"
+  },
+  en: {
+    title:"Nadra Skin & Aesthetics", brand:"Nadra", demo:"Demo by Nafiza Web — names and numbers are samples only", langBtn:"عربي",
+    n1:"Skin layers", n2:"Treatments", n3:"Packages", n4:"Doctor", n5:"Booking", cta:"Book a consultation", wa:"WhatsApp",
+    heroTag:"Dermatology · Aesthetics · Laser", h1a:"Your skin,", h1b:"at its very best.",
+    heroP:"A treatment plan made for your skin, with modern devices and a specialist doctor. No inflated promises, no surprise prices.",
+    orbL:"years of experience", drop1:"Natural results", drop2:"Certified devices", drop3:"Installments",
+    mfTag:"Our philosophy", mf:"Every skin has a story. We start with a *diagnosis*, not a sale, and choose what your skin truly needs, so results look *natural* and last.",
+    lyTag:"Layer by layer", lyTitle:"Every concern lives in a layer, and every layer has its treatment", lySub:"Scroll slowly to see how we match treatment to depth.",
+    ly0:"Surface", ly1:"Dermis", ly2:"Deep",
+    trTag:"Treatments", trTitle:"Treatments with visible results", trSub:"Approximate prices per session; the final price is set after your consultation.",
+    from:"From EGP {n} / session",
+    pkTag:"Packages", pkTitle:"Packages that save you more", pkSub:"Pick a package and book it on WhatsApp in a minute.", choose:"Book this package",
+    docTag:"The doctor", docName:"Dr. Doctor Name", docSpec:"Consultant in dermatology, aesthetics and laser", docHint:"Doctor photo: images/doctor.jpg",
+    q1:"MSc in Dermatology", q2:"Fellowship in laser and aesthetics", q3:"Member of the Egyptian Society of Dermatology", q4:"More than 12 years of experience",
+    faqTag:"FAQ", faqTitle:"Questions we hear a lot",
+    bkTag:"Booking", bkTitle:"Book your consultation", bkSub:"Fill in your details and your booking reaches the clinic on WhatsApp.",
+    fName:"Name", fPhone:"Mobile number", fSvc:"Treatment", fDay:"Preferred day", send:"Send booking on WhatsApp",
+    hours:"HOURS", d1:"Sat – Thu", t1:"12 PM – 9 PM", d2:"Friday", t2:"Closed",
+    addrT:"ADDRESS", addr:"90th Street, Fifth Settlement, Cairo",
+    madeBy:"Designed by", picker:"Try your brand colours",
+    waHello:"Hello, I'd like to book a consultation", msgTitle:"New booking ✨"
+  }
+};
+
+let layIdx = 0;
+function setLayer(i) {
+  layIdx = i;
+  Kit.$$(".lay").forEach((e, j) => e.classList.toggle("on", j === i));
+  Kit.$$("#skinSvg .ly").forEach(g => g.style.opacity = (+g.dataset.l === i) ? 1 : .35);
+}
+
+Kit.create({
+  id: "skin", themes: THEMES, i18n: I18N,
+  onRender(c) {
+    const { $, el, t, L, fmt, lang } = c;
+    Kit.$$("#skinSvg [data-t]").forEach(e => e.textContent = t(e.dataset.t));
+    const ll = $("#layList"); ll.textContent = "";
+    LAYERS.forEach((l, i) => {
+      const d = el("div", "lay"); const u = el("ul");
+      l[lang].l.forEach(x => u.appendChild(el("li", "", x)));
+      d.append(el("span", "k", "0" + (i + 1)), el("b", "", l[lang].n), u); ll.appendChild(d);
+    });
+    setLayer(c.MOTION ? 0 : -1); if (!c.MOTION) Kit.$$(".lay").forEach(e => e.classList.add("on"));
+    const tg = $("#trGrid"); tg.textContent = "";
+    TREAT.forEach((x, i) => { const d = el("div", "tr"); d.append(el("span", "n", String(i + 1).padStart(2, "0")), el("h3", "", x[lang][0]), el("p", "", x[lang][1]), el("span", "pr", t("from", { n: fmt(x.p) }))); tg.appendChild(d); });
+    const pg = $("#pkGrid"); pg.textContent = "";
+    PACKS.forEach(p => {
+      const d = el("div", "pk rv" + (p.feat ? " feat" : "")), u = el("ul");
+      p[lang].i.forEach(x => u.appendChild(el("li", "", x)));
+      const pr = el("div", "price"); const b = el("b", "", fmt(p.p)); b.dataset.count = p.p; pr.append(b, el("span", "", p[lang].u));
+      const a = el("a", "btn btn-b js-wa", t("choose")); a.href = `https://wa.me/${c.phone}?text=${encodeURIComponent(t("waHello") + " — " + p[lang].n)}`; a.target = "_blank";
+      d.append(el("span", "lbl", p[lang].l), el("h3", "", p[lang].n), pr, u, a); pg.appendChild(d);
+    });
+    const fq = $("#faq"); fq.textContent = "";
+    FAQ.forEach(f => { const d = el("details", "rv"), s = el("summary", "", f[lang][0]); d.append(s, el("p", "", f[lang][1])); fq.appendChild(d); });
+    const sel = $("#f3"); sel.textContent = "";
+    TREAT.forEach(x => sel.appendChild(el("option", "", x[lang][0])));
+    PACKS.forEach(p => sel.appendChild(el("option", "", p[lang].n)));
+  },
+  motion(c, m) {
+    const { desk } = m, rtl = c.rtl;
+    gsap.from(".hero h1", { y: 50, opacity: 0, duration: 1.1, ease: "power4.out" });
+    gsap.from([".hero .tag", ".hero p", ".hero-cta"], { y: 20, opacity: 0, duration: .9, stagger: .08, delay: .25, ease: "power3.out" });
+    gsap.from([".orb", ".orb2", ".orb3"], { scale: 0, duration: 1.4, stagger: .12, ease: "expo.out" });
+    gsap.from(".drop", { scale: 0, opacity: 0, duration: .8, stagger: .12, delay: .9, ease: "back.out(1.7)" });
+    gsap.to(".drop", { y: -10, duration: 2.4, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: .4 });
+    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } })
+      .to(".orb", { scale: 1.25, ease: "none" }, 0).to(".orb2", { scale: .8, ease: "none" }, 0)
+      .to(".hero-copy", { y: -60, opacity: .3, ease: "none" }, 0);
+    // layers
+    const tl = gsap.timeline({ scrollTrigger: { trigger: "#layers", start: desk ? "top top" : "top 60%", end: desk ? "+=160%" : "bottom 40%", scrub: .6, pin: desk,
+      onUpdate: s => { const i = Math.min(2, Math.floor(s.progress * 3 * .999)); if (i !== layIdx) setLayer(i); } } });
+    tl.fromTo("#beam", { y: 0 }, { y: 300, ease: "none", duration: 3 }, 0);
+    gsap.from(".skin-svg .ly", { y: 60, opacity: 0, stagger: .15, duration: 1, ease: "power3.out", scrollTrigger: { trigger: "#layers", start: "top 70%" } });
+    gsap.from(".tr", { y: 60, opacity: 0, rotate: rtl ? -2 : 2, stagger: .07, duration: .9, ease: "power3.out", scrollTrigger: { trigger: "#trGrid", start: "top 85%" } });
+    gsap.from(".doc-photo", { clipPath: "inset(40% 20% 0 20% round 999px 999px 28px 28px)", ease: "none", scrollTrigger: { trigger: ".doc-photo", start: "top 90%", end: "top 40%", scrub: true } });
+    Kit.$$(".sec-h h2, .layers h2, .doc h2, .book h2").forEach(h => gsap.from(h, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 88%" } }));
+  }
+});
+})();
+</script>
+</body>
+</html>
